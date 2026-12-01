@@ -1,6 +1,7 @@
-# Runtime inference dependencies for EcoSort AI Flask backend (Vercel / production)
+# Runtime inference dependencies for EcoSort AI Flask backend
 flask==3.0.0
 flask-cors==4.0.0
-tensorflow==2.16.1
+gunicorn==21.2.0
+tensorflow-cpu==2.16.1
 numpy==1.26.4
 pillow==10.4.0
