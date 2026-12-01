@@ -7,5 +7,5 @@
  *   API_BASE_URL: "https://your-ecosort-backend.vercel.app"
  */
 window.ECOSORT_CONFIG = {
-  API_BASE_URL: "",
+  API_BASE_URL: "https://ecosort-ai-wvpn.onrender.com",
 };
