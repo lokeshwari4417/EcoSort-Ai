@@ -260,6 +260,46 @@ function resetClassifierSelection() {
   hideClassifyError();
 }
 
+async function compressImageIfNeeded(file, maxBytes = 3.5 * 1024 * 1024) {
+  if (!file || file.size <= maxBytes) return file;
+
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1600;
+        const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob || blob.size >= file.size) {
+              resolve(file);
+              return;
+            }
+            resolve(
+              new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), {
+                type: "image/jpeg",
+              })
+            );
+          },
+          "image/jpeg",
+          0.9
+        );
+      };
+      img.onerror = () => resolve(file);
+      img.src = reader.result;
+    };
+    reader.onerror = () => resolve(file);
+    reader.readAsDataURL(file);
+  });
+}
+
 async function runPrediction() {
   if (!selectedFile) return;
   hideClassifyError();
@@ -270,8 +310,9 @@ async function runPrediction() {
   predictBtn.disabled = true;
 
   try {
-    const result = await api.predictImage(selectedFile);
-    await renderPredictionResult(result, selectedFile);
+    const uploadFile = await compressImageIfNeeded(selectedFile);
+    const result = await api.predictImage(uploadFile);
+    await renderPredictionResult(result, uploadFile);
   } catch (err) {
     showClassifyError(err.message || "Classification failed.");
   } finally {
@@ -590,7 +631,7 @@ async function loadModelInfo() {
     const cmImg = document.getElementById("miConfusionImg");
     const cmMissing = document.getElementById("miConfusionMissing");
     if (data.charts?.confusion_matrix_url) {
-      cmImg.src = `${data.charts.confusion_matrix_url}?t=${Date.now()}`;
+      cmImg.src = `${api.assetUrl(data.charts.confusion_matrix_url)}?t=${Date.now()}`;
       cmImg.style.display = "block";
       cmMissing.style.display = "none";
     } else {

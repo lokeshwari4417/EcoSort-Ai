@@ -1,9 +1,7 @@
 """Image preprocessing, augmentation, and TensorFlow dataset builders."""
-from io import BytesIO
 from pathlib import Path
-from typing import Dict, Tuple, Union
+from typing import Dict, Tuple
 import numpy as np
-from PIL import Image
 from sklearn.utils.class_weight import compute_class_weight
 import tensorflow as tf
 
@@ -14,24 +12,10 @@ from backend.config import (
     RANDOM_SEED,
     TARGET_CLASSES,
 )
-
-
-def preprocess_pil_image(image: Image.Image) -> np.ndarray:
-    """Convert a PIL image to a [1, 224, 224, 3] float32 RGB array in [0, 255].
-
-    Note: The trained Keras model includes a Rescaling(1/127.5, offset=-1.0)
-    layer that maps [0, 255] to MobileNetV2's expected [-1, 1] range.
-    """
-    rgb = image.convert("RGB")
-    resized = rgb.resize(IMAGE_SIZE, Image.Resampling.BILINEAR)
-    arr = np.asarray(resized, dtype=np.float32)
-    return np.expand_dims(arr, axis=0)
-
-
-def preprocess_image_bytes(raw_bytes: bytes) -> np.ndarray:
-    """Load raw image bytes and preprocess for MobileNetV2 inference."""
-    with Image.open(BytesIO(raw_bytes)) as img:
-        return preprocess_pil_image(img)
+from backend.services.image_preprocessing import (
+    preprocess_image_bytes,
+    preprocess_pil_image,
+)
 
 
 def build_augmentation_layer() -> tf.keras.Sequential:

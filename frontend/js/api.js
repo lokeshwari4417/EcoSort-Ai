@@ -2,7 +2,9 @@
  * EcoSort AI — Backend API Client
  */
 
-const API_BASE = "";
+const API_BASE = String(
+  (window.ECOSORT_CONFIG && window.ECOSORT_CONFIG.API_BASE_URL) || ""
+).replace(/\/+$/, "");
 
 async function requestJson(url, options = {}) {
   const response = await fetch(`${API_BASE}${url}`, options);
@@ -23,6 +25,7 @@ async function requestJson(url, options = {}) {
 }
 
 export const api = {
+  assetUrl: (path) => `${API_BASE}${path}`,
   getHealth: () => requestJson("/api/health"),
   getModelStatus: () => requestJson("/api/model/status"),
   getModelClasses: () => requestJson("/api/model/classes"),

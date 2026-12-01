@@ -3,11 +3,13 @@ from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 from backend.config import (
+    ALLOWED_ORIGINS,
     DATASET_REPORT_PATH,
     DEBUG,
     EVALUATION_REPORT_PATH,
     FRONTEND_DIR,
     HOST,
+    IS_SERVERLESS,
     MAX_UPLOAD_BYTES,
     MODEL_METADATA_PATH,
     PORT,
@@ -33,10 +35,19 @@ def create_app() -> Flask:
         static_url_path="",
     )
     app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES + 65536
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    CORS(
+        app,
+        resources={
+            r"/api/*": {
+                "origins": ALLOWED_ORIGINS,
+                "methods": ["GET", "POST", "OPTIONS"],
+                "allow_headers": ["Content-Type"],
+            }
+        },
+    )
 
-    # Pre-load trained model at startup if available (do not retrain automatically)
-    if prediction_service.is_model_available():
+    # Pre-load trained model locally; lazy-load on first prediction in serverless
+    if not IS_SERVERLESS and prediction_service.is_model_available():
         try:
             prediction_service.load_model()
         except Exception as exc:

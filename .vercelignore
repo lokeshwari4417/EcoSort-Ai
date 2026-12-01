@@ -1,0 +1,13 @@
+# Exclude local datasets, training artifacts, tests, and virtual environments from Vercel bundle
+backend/data/datasets/
+backend/data/uploads/
+venv/
+.venv/
+env/
+tests/
+docs/
+scripts/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/

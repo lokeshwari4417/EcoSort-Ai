@@ -17,7 +17,7 @@ from backend.config import (
     TARGET_CLASSES,
 )
 from backend.services.disposal_guide import get_disposal_guide_for_category
-from backend.training.preprocess import preprocess_pil_image
+from backend.services.image_preprocessing import preprocess_pil_image
 from backend.utils.helpers import get_logger, read_json
 
 logger = get_logger(__name__)
@@ -37,6 +37,7 @@ class WastePredictionService:
         self._dual_model: Optional[tf.keras.Model] = None
         self._centroids: Optional[Dict[str, np.ndarray]] = None
         self._class_names: List[str] = list(TARGET_CLASSES)
+        self._load_error: Optional[str] = None
 
     def is_model_available(self) -> bool:
         return MODEL_PATH.exists()
@@ -49,10 +50,19 @@ class WastePredictionService:
             if self._model is not None and not force_reload:
                 return True
             if not MODEL_PATH.exists():
+                self._load_error = f"Trained model file not found at {MODEL_PATH.name}."
                 logger.warning("Trained model file not found at %s.", MODEL_PATH)
                 return False
-            logger.info("Loading trained model from %s ...", MODEL_PATH)
-            self._model = tf.keras.models.load_model(MODEL_PATH)
+            try:
+                logger.info("Loading trained model from %s ...", MODEL_PATH)
+                self._model = tf.keras.models.load_model(MODEL_PATH)
+                self._load_error = None
+            except Exception as exc:
+                self._model = None
+                self._dual_model = None
+                self._load_error = f"Failed to load model: {exc}"
+                logger.exception("Model load failed: %s", exc)
+                return False
             try:
                 feat_layer = self._model.get_layer("global_avg_pool").output
                 self._dual_model = tf.keras.Model(
@@ -83,6 +93,7 @@ class WastePredictionService:
         return {
             "model_available": self.is_model_available(),
             "model_loaded": self.is_model_loaded(),
+            "load_error": self._load_error,
             "model_path": str(MODEL_PATH.name),
             "classes": self._class_names,
             "num_classes": len(self._class_names),

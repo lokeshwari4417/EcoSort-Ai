@@ -1,0 +1,15 @@
+[project]
+name = "ecosort-ai-backend"
+version = "1.0.0"
+description = "EcoSort AI Flask Inference Backend"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "flask==3.0.0",
+  "flask-cors==4.0.0",
+  "tensorflow==2.16.1",
+  "numpy==1.26.4",
+  "pillow==10.4.0",
+]
+
+[tool.vercel]
+entrypoint = "api.index:app"
