@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSort AI — Smart Waste Classification &amp; Disposal Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" data-nav="home" role="button" tabindex="0">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+            <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+            <path d="m14 16-3 3 3 3"/>
+            <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+            <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+          </svg>
+        </div>
+        <span>EcoSort AI</span>
+        <span class="brand-tag">Local AI</span>
+      </div>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <button class="nav-link active" data-nav="home">Home</button>
+        <button class="nav-link" data-nav="classify">Classify Waste</button>
+        <button class="nav-link" data-nav="dashboard">Dashboard</button>
+        <button class="nav-link" data-nav="guide">Disposal Guide</button>
+        <button class="nav-link" data-nav="model-info">Model Info</button>
+        <button class="nav-link" data-nav="about">About</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" data-nav="classify">Classify Now</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="page-home" class="page-section active">
+      <div class="hero">
+        <div>
+          <div class="section-eyebrow">Computer Vision • Smart Recycling</div>
+          <h1>Sort Smarter with <span>AI-Powered</span> Waste Recognition</h1>
+          <p>
+            Upload or capture a photo of any waste item to identify its material category
+            using a locally trained MobileNetV2 deep learning model—and get clear,
+            actionable disposal and recycling guidance.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" data-nav="classify">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              Classify Waste
+            </button>
+            <button class="btn btn-secondary" data-nav="guide">Explore Disposal Guide</button>
+          </div>
+          <div class="status-pill" id="homeModelStatusPill">
+            <span class="status-dot" id="homeStatusDot"></span>
+            <span id="homeStatusText">Checking local AI model status...</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <strong style="font-size:0.95rem;">Supported Material Streams</strong>
+            <span class="badge badge-recyclable">7 Classes</span>
+          </div>
+          <div class="hero-mini-grid" id="heroCategoryGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="section-header">
+        <div class="section-eyebrow">Workflow</div>
+        <h2 class="section-title">How EcoSort AI Works</h2>
+        <p class="section-subtitle">
+          End-to-end local inference with unknown-image protection and practical disposal recommendations.
+        </p>
+      </div>
+      <div class="grid-3" style="margin-bottom:3rem;">
+        <div class="card">
+          <span class="badge badge-recyclable" style="margin-bottom:0.75rem;">Step 1</span>
+          <h3>Upload or Capture</h3>
+          <p style="color:var(--muted);margin:0;">
+            Drag and drop an image, browse from your device, or snap a photo with your camera. Images are validated and never stored permanently.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-recyclable" style="margin-bottom:0.75rem;">Step 2</span>
+          <h3>MobileNetV2 Classification</h3>
+          <p style="color:var(--muted);margin:0;">
+            Our fine-tuned MobileNetV2 model evaluates the item and runs multi-signal uncertainty checks to reject non-waste or ambiguous photos.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-recyclable" style="margin-bottom:0.75rem;">Step 3</span>
+          <h3>Smart Disposal Action</h3>
+          <p style="color:var(--muted);margin:0;">
+            Receive preparation steps, recycling or composting instructions, environmental impact context, and track your sorting stats locally.
+          </p>
+        </div>
+      </div>
+
+      <!-- Environmental Awareness -->
+      <div class="card card-mint" style="display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:center;">
+        <div>
+          <div class="section-eyebrow">Why Proper Sorting Matters</div>
+          <h2>Reduce Contamination &amp; Landfill Methane</h2>
+          <p style="color:var(--muted);margin-bottom:0.75rem;">
+            "Wish-cycling"—placing non-recyclable or food-soiled items into recycling bins—can contaminate entire batches of recoverable paper and plastic. Meanwhile, burying organic scraps in landfills generates potent methane emissions.
+          </p>
+          <p style="color:var(--muted);margin:0;">
+            EcoSort AI helps build everyday sorting literacy by pairing visual recognition with clear preparation tips and local-first privacy.
+          </p>
+        </div>
+        <div class="grid-2" style="gap:0.85rem;">
+          <div class="stat-card">
+            <div class="stat-label">Privacy Model</div>
+            <div class="stat-value" style="font-size:1.2rem;color:var(--primary);">100% Local</div>
+            <div style="font-size:0.8rem;color:var(--muted);">No external DB or cloud storage</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Safety Guard</div>
+            <div class="stat-value" style="font-size:1.2rem;color:var(--primary);">OOD Check</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Rejects non-waste images</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">History</div>
+            <div class="stat-value" style="font-size:1.2rem;color:var(--primary);">LocalStorage</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Instant browser analytics</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Datasets</div>
+            <div class="stat-value" style="font-size:1.2rem;color:var(--primary);">Auto-Verified</div>
+            <div style="font-size:0.8rem;color:var(--muted);">TrashNet + UCI RealWaste</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLASSIFY PAGE ==================== -->
+    <section id="page-classify" class="page-section">
+      <div class="section-header">
+        <div class="section-eyebrow">AI Vision Scanner</div>
+        <h2 class="section-title">Classify a Waste Item</h2>
+        <p class="section-subtitle">
+          Upload a clear photo of a single waste item. Non-waste images (people, pets, landscapes, blank images) are automatically flagged as Unknown.
+        </p>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        <!-- Left: Upload / Camera Card -->
+        <div class="card">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload waste image">
+            <div class="dropzone-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h3 style="margin-bottom:0.35rem;">Drag &amp; drop an image here</h3>
+            <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1.1rem;">
+              Supports JPG, PNG, WebP, BMP up to 10 MB
+            </p>
+            <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="browseBtn">Browse Image</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cameraBtn">Use Camera</button>
+            </div>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp" hidden />
+          </div>
+
+          <!-- Preview Area -->
+          <div id="previewContainer" style="display:none;margin-top:1rem;">
+            <div class="preview-box">
+              <img id="imagePreview" alt="Selected waste item preview" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.85rem;gap:0.75rem;flex-wrap:wrap;">
+              <span id="fileMetaText" style="font-size:0.85rem;color:var(--muted);"></span>
+              <div style="display:flex;gap:0.5rem;">
+                <button type="button" class="btn btn-outline btn-sm" id="removeImageBtn">Remove</button>
+                <button type="button" class="btn btn-primary btn-sm" id="predictBtn">Classify Waste</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading / Progress -->
+          <div id="classifyLoading" style="display:none;margin-top:1.25rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem;">
+              <div class="spinner"></div>
+              <strong style="font-size:0.92rem;">Analyzing image with MobileNetV2...</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="uploadProgressBar" style="width:65%;"></div>
+            </div>
+          </div>
+
+          <div id="classifyError" class="alert alert-danger" style="display:none;margin-top:1rem;"></div>
+        </div>
+
+        <!-- Right: Prediction Result Card -->
+        <div class="card" id="resultCard">
+          <div id="resultEmptyState" style="text-align:center;padding:2.5rem 1rem;color:var(--muted);">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:0.75rem;color:var(--secondary);">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <h3>Awaiting Image</h3>
+            <p style="margin:0;">Select or capture a waste image on the left and click <strong>Classify Waste</strong> to see the prediction and disposal guide.</p>
+          </div>
+
+          <div id="resultContent" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+              <div>
+                <div style="font-size:0.82rem;color:var(--muted);font-weight:600;text-transform:uppercase;">Predicted Category</div>
+                <h2 id="resCategory" style="font-size:1.8rem;margin:0.2rem 0;">—</h2>
+                <span id="resRecyclabilityBadge" class="badge badge-recyclable">—</span>
+              </div>
+              <div id="resConfidenceBlock" style="text-align:right;">
+                <div id="resConfidenceLabel" style="font-size:0.82rem;color:var(--muted);font-weight:600;">Confidence</div>
+                <div id="resConfidence" style="font-size:1.65rem;font-weight:800;color:var(--primary);">—</div>
+              </div>
+            </div>
+
+            <div id="resConfidenceTrack" class="progress-track" style="margin-bottom:1.25rem;">
+              <div class="progress-fill" id="resConfidenceBar" style="width:0%;"></div>
+            </div>
+
+            <div id="resUnknownAlert" class="alert alert-warning" style="display:none;margin-bottom:1.25rem;"></div>
+
+            <!-- Alternative Predictions -->
+            <div id="resAlternativesSection" style="margin-bottom:1.25rem;">
+              <h4 style="font-size:0.9rem;color:var(--muted);margin-bottom:0.5rem;">Alternative Predictions</h4>
+              <div id="resAlternatives" style="display:grid;gap:0.45rem;"></div>
+            </div>
+
+            <!-- Disposal Instructions -->
+            <div id="resGuideContainer" style="display:grid;gap:1rem;">
+              <div style="background:var(--mint-surface);border:1px solid var(--border-green);border-radius:var(--radius-sm);padding:1rem;">
+                <h4 style="color:var(--primary);margin-bottom:0.35rem;">Preparation &amp; Disposal Instructions</h4>
+                <ul id="resDisposalList" class="clean-list"></ul>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;">
+                <h4 style="margin-bottom:0.35rem;">Environmental Impact</h4>
+                <p id="resImpact" style="margin:0;font-size:0.92rem;color:var(--muted);"></p>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;">
+                <h4 style="margin-bottom:0.35rem;">Eco-Friendly Tips</h4>
+                <ul id="resTipsList" class="clean-list" style="font-size:0.92rem;color:var(--muted);"></ul>
+              </div>
+            </div>
+
+            <div style="margin-top:1.25rem;">
+              <button type="button" class="btn btn-secondary" id="classifyAnotherBtn" style="width:100%;">
+                Classify Another Image
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DASHBOARD PAGE ==================== -->
+    <section id="page-dashboard" class="page-section">
+      <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <div class="section-eyebrow">LocalStorage Analytics</div>
+          <h2 class="section-title">Waste Sorting Dashboard</h2>
+          <p class="section-subtitle" style="margin:0;">
+            Real-time statistics calculated exclusively from your browser's LocalStorage prediction history.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="clearHistoryBtn">Clear History</button>
+          <button class="btn btn-danger-outline btn-sm" id="clearAllAnalyticsBtn">Clear All Analytics</button>
+        </div>
+      </div>
+
+      <div id="dashboardEmptyState" class="card" style="text-align:center;padding:3rem 1.5rem;display:none;">
+        <h3>No Classification History Yet</h3>
+        <p style="color:var(--muted);max-width:480px;margin:0.5rem auto 1.25rem auto;">
+          Your dashboard updates automatically as soon as you classify waste items. All data stays privately in your browser.
+        </p>
+        <button class="btn btn-primary" data-nav="classify">Classify Your First Item</button>
+      </div>
+
+      <div id="dashboardContent">
+        <div class="grid-4" style="margin-bottom:1.25rem;">
+          <div class="stat-card">
+            <div class="stat-label">Total Images Analyzed</div>
+            <div class="stat-value" id="dashTotalCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Diversion Potential</div>
+            <div class="stat-value" id="dashDiversionRate">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Average Confidence</div>
+            <div class="stat-value" id="dashAvgConfidence">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Plastic / Paper / Organic</div>
+            <div class="stat-value" id="dashTopTriple" style="font-size:1.25rem;">0 / 0 / 0</div>
+          </div>
+        </div>
+
+        <!-- Per-category mini counts -->
+        <div class="grid-4" id="dashCategoryCounters" style="margin-bottom:1.5rem;"></div>
+
+        <!-- Charts -->
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <div class="card">
+            <h3 style="margin-bottom:1rem;">Category Distribution</h3>
+            <div style="height:280px;position:relative;">
+              <canvas id="categoryDistributionChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:1rem;">Weekly Analysis Activity</h3>
+            <div style="height:280px;position:relative;">
+              <canvas id="weeklyActivityChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent History -->
+        <div class="card">
+          <h3 style="margin-bottom:1rem;">Recent Prediction History</h3>
+          <div id="historyList" style="display:grid;gap:0.65rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DISPOSAL GUIDE PAGE ==================== -->
+    <section id="page-guide" class="page-section">
+      <div class="section-header">
+        <div class="section-eyebrow">Smart Recommendations</div>
+        <h2 class="section-title">Waste Disposal &amp; Recycling Guide</h2>
+        <p class="section-subtitle">
+          Explore preparation rules, recyclability status, and eco-friendly reuse ideas for each supported waste stream.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-pill active" data-guide-filter="all">All Categories</button>
+        <button class="filter-pill" data-guide-filter="recyclable">Recyclable</button>
+        <button class="filter-pill" data-guide-filter="compostable">Compostable</button>
+        <button class="filter-pill" data-guide-filter="residual">Residual Waste</button>
+        <input type="search" id="guideSearchInput" class="search-input" placeholder="Search materials or examples..." />
+      </div>
+
+      <div class="grid-2" id="disposalGuideGrid"></div>
+    </section>
+
+    <!-- ==================== MODEL INFO PAGE ==================== -->
+    <section id="page-model-info" class="page-section">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Verified Metrics</div>
+          <h2 class="section-title">Model Architecture &amp; Evaluation</h2>
+          <p class="section-subtitle" style="margin:0;">
+            All metrics below are loaded directly from the actual test-set evaluation report generated after training.
+          </p>
+        </div>
+      </div>
+
+      <div id="modelInfoUnavailable" class="alert alert-warning" style="display:none;margin-bottom:1.5rem;">
+        No trained model evaluation metrics found yet. Ensure the trained model artifacts are present in <code>backend/model/</code>.
+      </div>
+
+      <div id="modelInfoContent">
+        <div class="grid-4" style="margin-bottom:1.5rem;">
+          <div class="stat-card">
+            <div class="stat-label">Test Accuracy</div>
+            <div class="stat-value" id="miTestAcc">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Weighted Precision</div>
+            <div class="stat-value" id="miPrecision">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Weighted Recall</div>
+            <div class="stat-value" id="miRecall">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Weighted F1-Score</div>
+            <div class="stat-value" id="miF1">—</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;">Model &amp; Dataset Summary</h3>
+            <div id="miSummaryDetails" style="display:grid;gap:0.5rem;font-size:0.93rem;"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;">Training &amp; Validation Accuracy</h3>
+            <div style="height:260px;position:relative;">
+              <canvas id="modelTrainingCurveChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;">Per-Class Test Performance</h3>
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1-Score</th>
+                    <th>Test Samples</th>
+                  </tr>
+                </thead>
+                <tbody id="miPerClassTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;">Confusion Matrix</h3>
+            <img id="miConfusionImg" alt="Test Set Confusion Matrix" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--border);display:none;" />
+            <p id="miConfusionMissing" style="color:var(--muted);display:none;">Confusion matrix image not generated yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT PROJECT PAGE ==================== -->
+    <section id="page-about" class="page-section">
+      <div class="section-header">
+        <div class="section-eyebrow">Architecture &amp; Methodology</div>
+        <h2 class="section-title">About EcoSort AI</h2>
+        <p class="section-subtitle">
+          A database-free, locally executed computer vision system for sustainable waste sorting and environmental education.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <h3>Problem Statement &amp; Objectives</h3>
+          <p style="color:var(--muted);">
+            Improper waste sorting causes widespread recycling contamination and increases landfill methane emissions. EcoSort AI makes accurate material identification accessible directly from a web browser without requiring cloud accounts or external databases.
+          </p>
+          <ul class="clean-list" style="color:var(--muted);">
+            <li>Automate dataset discovery, validation, deduplication, and stratified splitting.</li>
+            <li>Train a lightweight MobileNetV2 transfer-learning classifier across 7 material streams.</li>
+            <li>Protect users from false positives via multi-signal Unknown/OOD image rejection.</li>
+            <li>Provide practical, non-fabricated disposal instructions and local browser analytics.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>System Architecture &amp; Tech Stack</h3>
+          <ul class="clean-list" style="color:var(--muted);">
+            <li><strong>ML &amp; Vision:</strong> TensorFlow / Keras, MobileNetV2 (ImageNet weights + fine-tuning), Pillow, NumPy, Scikit-learn, Matplotlib.</li>
+            <li><strong>Backend API:</strong> Python Flask, Flask-CORS, modular training &amp; inference services, safe in-memory image validation.</li>
+            <li><strong>Frontend:</strong> Responsive light-theme HTML5, CSS3 design system, Vanilla ES Modules, Chart.js, LocalStorage.</li>
+            <li><strong>Datasets:</strong> TrashNet (MIT/Academic) + UCI RealWaste (CC BY 4.0) for genuine Organic waste coverage.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Methodology &amp; Advantages</h3>
+          <p style="color:var(--muted);">
+            Images are resized to 224&times;224, normalized to [-1, 1], augmented with label-preserving transforms, and split 70/15/15 (stratified, deduplicated by MD5). Prediction combines softmax confidence, top-2 margin, and Shannon entropy to reject non-waste uploads.
+          </p>
+          <p style="color:var(--muted);margin:0;">
+            <strong>Key Advantages:</strong> Zero cloud database setup, strict user privacy (no uploaded images stored), fast CPU inference, and transparent real evaluation metrics.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Limitations &amp; Future Enhancements</h3>
+          <ul class="clean-list" style="color:var(--muted);">
+            <li>Single-item framing works best; cluttered multi-object scenes can reduce confidence.</li>
+            <li>Municipal recycling rules vary by city—always verify local resin codes.</li>
+            <li><strong>Future:</strong> Multi-object detection (YOLO/SSD), barcode lookup, and municipal collection-rule lookup by postal code.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Camera Capture Modal -->
+  <div class="modal-backdrop" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="cameraModalTitle">Capture Waste Item</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="closeCameraBtn">Close</button>
+      </div>
+      <video id="cameraVideo" autoplay playsinline></video>
+      <div style="display:flex;justify-content:flex-end;gap:0.65rem;">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelCameraBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="capturePhotoBtn">Capture Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>EcoSort AI</strong> — Local AI Waste Classification &amp; Smart Disposal System
+      </div>
+      <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+        <a href="#classify" data-nav="classify">Classify</a>
+        <a href="#guide" data-nav="guide">Disposal Guide</a>
+        <a href="#model-info" data-nav="model-info">Model Metrics</a>
+        <a href="#about" data-nav="about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

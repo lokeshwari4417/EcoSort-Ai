@@ -1,0 +1,47 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+*.pem
+*.key
+
+# Downloaded datasets
+backend/data/datasets/
+
+# Temporary uploads
+backend/data/uploads/
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files and logs
+*.tmp
+*.log
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/

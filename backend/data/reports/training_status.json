@@ -1,0 +1,19 @@
+{
+  "is_training": false,
+  "stage": "failed",
+  "message": "Training failed: [Errno 22] Invalid argument",
+  "download_progress": 0,
+  "downloaded_images": 0,
+  "valid_images": 7276,
+  "num_classes": 7,
+  "current_epoch": 0,
+  "total_epochs": 0,
+  "train_accuracy": null,
+  "val_accuracy": null,
+  "train_loss": null,
+  "val_loss": null,
+  "started_at": "2026-12-01T06:12:38.257711+00:00",
+  "updated_at": "2026-12-01T06:12:38.630262+00:00",
+  "completed_at": null,
+  "error": "[Errno 22] Invalid argument"
+}

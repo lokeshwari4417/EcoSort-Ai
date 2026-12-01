@@ -1,0 +1,305 @@
+{
+  "model_name": "EcoSort AI Waste Classifier (MobileNetV2)",
+  "architecture": "MobileNetV2 (ImageNet Transfer Learning + Fine-Tuning)",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "classes": [
+    "Cardboard",
+    "General Trash",
+    "Glass",
+    "Metal",
+    "Organic",
+    "Paper",
+    "Plastic"
+  ],
+  "num_classes": 7,
+  "trained_at": "2026-12-01T04:41:34.314411+00:00",
+  "version": "1.0.0",
+  "hyperparameters": {
+    "initial_epochs": 12,
+    "finetune_epochs": 8,
+    "actual_epochs_run": 20,
+    "batch_size": 32,
+    "initial_lr": 0.001,
+    "finetune_lr": 0.0001
+  },
+  "dataset": {
+    "sources": [
+      {
+        "id": "trashnet",
+        "name": "TrashNet (Resized)",
+        "license": "MIT / Academic Research",
+        "source_page": "https://github.com/garythung/trashnet",
+        "resolved_url": "https://github.com/garythung/trashnet/raw/master/data/dataset-resized.zip"
+      },
+      {
+        "id": "organic_waste",
+        "name": "Organic Waste Classification Dataset (HuggingFace)",
+        "license": "Public Research Dataset (HuggingFace Hub)",
+        "source_page": "https://huggingface.co/datasets/bryandts/waste_organic_anorganic_classification",
+        "resolved_url": "https://huggingface.co/datasets/bryandts/waste_organic_anorganic_classification/resolve/main/DATASET.zip"
+      }
+    ],
+    "total_valid_images": 3124,
+    "per_class_totals": {
+      "Cardboard": 403,
+      "General Trash": 137,
+      "Glass": 501,
+      "Metal": 409,
+      "Organic": 600,
+      "Paper": 594,
+      "Plastic": 480
+    },
+    "split_counts": {
+      "train": {
+        "Cardboard": 282,
+        "General Trash": 96,
+        "Glass": 350,
+        "Metal": 286,
+        "Organic": 420,
+        "Paper": 416,
+        "Plastic": 336
+      },
+      "val": {
+        "Cardboard": 60,
+        "General Trash": 21,
+        "Glass": 75,
+        "Metal": 62,
+        "Organic": 90,
+        "Paper": 89,
+        "Plastic": 72
+      },
+      "test": {
+        "Cardboard": 61,
+        "General Trash": 20,
+        "Glass": 76,
+        "Metal": 61,
+        "Organic": 90,
+        "Paper": 89,
+        "Plastic": 72
+      }
+    }
+  },
+  "evaluation": {
+    "test_samples": 469,
+    "test_accuracy": 0.8614,
+    "weighted_precision": 0.8781,
+    "weighted_recall": 0.8614,
+    "weighted_f1": 0.8533,
+    "macro_precision": 0.889,
+    "macro_recall": 0.8002,
+    "macro_f1": 0.8097,
+    "per_class": {
+      "Cardboard": {
+        "precision": 0.9474,
+        "recall": 0.8852,
+        "f1_score": 0.9153,
+        "support": 61
+      },
+      "General Trash": {
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1_score": 0.4615,
+        "support": 20
+      },
+      "Glass": {
+        "precision": 0.8182,
+        "recall": 0.9474,
+        "f1_score": 0.878,
+        "support": 76
+      },
+      "Metal": {
+        "precision": 0.7468,
+        "recall": 0.9672,
+        "f1_score": 0.8429,
+        "support": 61
+      },
+      "Organic": {
+        "precision": 0.9773,
+        "recall": 0.9556,
+        "f1_score": 0.9663,
+        "support": 90
+      },
+      "Paper": {
+        "precision": 0.7961,
+        "recall": 0.9213,
+        "f1_score": 0.8542,
+        "support": 89
+      },
+      "Plastic": {
+        "precision": 0.9375,
+        "recall": 0.625,
+        "f1_score": 0.75,
+        "support": 72
+      }
+    },
+    "confusion_matrix": [
+      [
+        54,
+        0,
+        0,
+        1,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        6,
+        0,
+        5,
+        0,
+        6,
+        2
+      ],
+      [
+        0,
+        0,
+        72,
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        59,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        86,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        3,
+        2,
+        82,
+        0
+      ],
+      [
+        0,
+        0,
+        13,
+        7,
+        0,
+        7,
+        45
+      ]
+    ],
+    "class_names": [
+      "Cardboard",
+      "General Trash",
+      "Glass",
+      "Metal",
+      "Organic",
+      "Paper",
+      "Plastic"
+    ],
+    "confusion_matrix_image": "confusion_matrix.png"
+  },
+  "training_history": {
+    "accuracy": [
+      0.4941,
+      0.7196,
+      0.774,
+      0.7919,
+      0.8129,
+      0.8234,
+      0.8394,
+      0.8513,
+      0.8586,
+      0.8559,
+      0.8678,
+      0.86,
+      0.8051,
+      0.8655,
+      0.9058,
+      0.93,
+      0.9346,
+      0.9552,
+      0.9684,
+      0.9698
+    ],
+    "val_accuracy": [
+      0.7996,
+      0.823,
+      0.8209,
+      0.8294,
+      0.8294,
+      0.8443,
+      0.8401,
+      0.8443,
+      0.8529,
+      0.8337,
+      0.8465,
+      0.8358,
+      0.8465,
+      0.8252,
+      0.8614,
+      0.9041,
+      0.887,
+      0.8934,
+      0.8806,
+      0.9041
+    ],
+    "loss": [
+      1.3978,
+      0.7982,
+      0.6525,
+      0.5752,
+      0.5146,
+      0.5023,
+      0.4629,
+      0.4222,
+      0.4128,
+      0.4213,
+      0.3885,
+      0.3811,
+      0.5651,
+      0.3859,
+      0.2781,
+      0.1966,
+      0.194,
+      0.1231,
+      0.0905,
+      0.0888
+    ],
+    "val_loss": [
+      0.666,
+      0.5795,
+      0.5623,
+      0.5401,
+      0.531,
+      0.5163,
+      0.5069,
+      0.51,
+      0.4916,
+      0.4871,
+      0.4846,
+      0.4944,
+      0.5125,
+      0.5375,
+      0.4504,
+      0.3888,
+      0.4257,
+      0.4355,
+      0.4295,
+      0.3854
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-01T04:51:45.697062+00:00",
+  "sources": [
+    {
+      "id": "trashnet",
+      "name": "TrashNet (Resized)",
+      "license": "MIT / Academic Research",
+      "source_page": "https://github.com/garythung/trashnet",
+      "resolved_url": "https://github.com/garythung/trashnet/raw/master/data/dataset-resized.zip"
+    },
+    {
+      "id": "realwaste",
+      "name": "UCI RealWaste Dataset",
+      "license": "CC BY 4.0",
+      "source_page": "https://archive.ics.uci.edu/dataset/908/realwaste",
+      "resolved_url": "https://archive.ics.uci.edu/static/public/908/realwaste.zip"
+    }
+  ],
+  "target_classes": [
+    "Cardboard",
+    "General Trash",
+    "Glass",
+    "Metal",
+    "Organic",
+    "Paper",
+    "Plastic"
+  ],
+  "total_scanned_images": 7279,
+  "corrupted_removed": 0,
+  "duplicates_removed": 3,
+  "total_valid_images": 7276,
+  "per_class_totals": {
+    "Cardboard": 864,
+    "General Trash": 950,
+    "Glass": 921,
+    "Metal": 1199,
+    "Organic": 847,
+    "Paper": 1094,
+    "Plastic": 1401
+  },
+  "split_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "split_counts": {
+    "train": {
+      "Cardboard": 605,
+      "General Trash": 665,
+      "Glass": 645,
+      "Metal": 839,
+      "Organic": 593,
+      "Paper": 766,
+      "Plastic": 980
+    },
+    "val": {
+      "Cardboard": 130,
+      "General Trash": 142,
+      "Glass": 138,
+      "Metal": 180,
+      "Organic": 127,
+      "Paper": 164,
+      "Plastic": 210
+    },
+    "test": {
+      "Cardboard": 129,
+      "General Trash": 143,
+      "Glass": 138,
+      "Metal": 180,
+      "Organic": 127,
+      "Paper": 164,
+      "Plastic": 211
+    }
+  },
+  "unmapped_folders": {}
+}
